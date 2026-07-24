@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Policías de Jesucristo Rey | Salud Mental & Inmoralidad Sexual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --neon-primary: #ff44ff;
+      --neon-secondary: #00ffff;
+      --neon-accent: #ffaa00;
+      --bg-dark: #06060e;
+      --bg-light: #f5f0ff;
+      --text-dark: #e8e8ff;
+      --text-light: #1a1a2e;
+      --card-dark: rgba(8, 8, 22, 0.85);
+      --card-light: rgba(255, 250, 255, 0.8);
+      --separator-glow: 0 0 18px var(--neon-primary);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.8rem;
+      transition: background-color 0.4s, color 0.4s;
+      background-image: 
+        radial-gradient(circle at 25% 35%, rgba(var(--neon-primary-rgb), 0.1) 0%, transparent 55%),
+        radial-gradient(circle at 75% 65%, rgba(var(--neon-secondary-rgb), 0.08) 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    body.light-mode {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      background-image: 
+        radial-gradient(circle at 25% 35%, rgba(var(--neon-primary-rgb), 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 75% 65%, rgba(var(--neon-secondary-rgb), 0.14) 0%, transparent 55%);
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 100%;
+      background: var(--card-dark);
+      backdrop-filter: blur(20px);
+      border-radius: 2.8rem;
+      padding: 2.5rem 2.5rem 2rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: background 0.4s, border 0.3s, box-shadow 0.3s;
+    }
+
+    body.light-mode .container {
+      background: var(--card-light);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--neon-primary);
+      text-shadow: 0 0 10px var(--neon-primary), 0 0 28px var(--neon-primary);
+      transition: color 0.2s, text-shadow 0.2s;
+      margin-bottom: 1rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      margin-bottom: 2.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed rgba(255,255,255,0.15);
+    }
+
+    .mode-toggle, .color-picker-btn {
+      background: rgba(20,20,35,0.8);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--neon-secondary);
+      color: var(--neon-secondary);
+      padding: 0.7rem 1.5rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 0 12px var(--neon-secondary);
+      letter-spacing: 0.8px;
+    }
+
+    .mode-toggle:hover, .color-picker-btn:hover {
+      background: var(--neon-secondary);
+      color: #050510;
+      box-shadow: 0 0 26px var(--neon-secondary);
+      transform: scale(1.02);
+    }
+
+    .color-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .color-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 0 14px currentColor;
+      transition: 0.2s;
+      background: var(--dot-color);
+    }
+
+    .color-dot:hover {
+      transform: scale(1.25);
+      box-shadow: 0 0 26px currentColor;
+    }
+
+    .search-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 2rem;
+    }
+
+    #searchInput {
+      flex: 2;
+      min-width: 240px;
+      background: rgba(5,5,15,0.7);
+      border: 2px solid var(--neon-primary);
+      border-radius: 3rem;
+      padding: 1rem 1.8rem;
+      font-size: 1.15rem;
+      color: white;
+      backdrop-filter: blur(14px);
+      outline: none;
+      transition: 0.25s;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    body.light-mode #searchInput {
+      background: rgba(255,255,255,0.85);
+      color: #111;
+      border-color: var(--neon-primary);
+    }
+
+    #searchInput:focus {
+      box-shadow: 0 0 24px var(--neon-primary);
+      border-color: var(--neon-secondary);
+    }
+
+    .neon-btn {
+      background: transparent;
+      border: 2px solid var(--neon-primary);
+      color: var(--neon-primary);
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+      text-shadow: 0 0 8px var(--neon-primary);
+      box-shadow: 0 0 16px var(--neon-primary);
+      transition: 0.25s;
+      letter-spacing: 1.2px;
+    }
+
+    .neon-btn:hover {
+      background: var(--neon-primary);
+      color: #03030c;
+      box-shadow: 0 0 32px var(--neon-primary);
+    }
+
+    /* IA al final */
+    .ai-chat-box-final {
+      margin: 2.5rem 0 1.8rem;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(18px);
+      border-radius: 2.2rem;
+      padding: 2rem;
+      border: 2px solid var(--neon-secondary);
+      box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    }
+
+    .verse-result {
+      background: rgba(255,255,255,0.04);
+      border-left: 6px solid var(--neon-accent);
+      padding: 1.2rem 1.8rem;
+      margin: 1.5rem 0;
+      border-radius: 1.2rem;
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 500;
+      box-shadow: 0 0 18px rgba(255,170,0,0.35);
+      line-height: 1.6;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .content-block {
+      margin: 2.2rem 0 1.5rem;
+    }
+
+    .paragraph-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(8px);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border-radius: 1.8rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+      border-left: 5px solid var(--neon-secondary);
+    }
+
+    body.light-mode .paragraph-card {
+      background: rgba(255,255,255,0.5);
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .paragraph-card:hover {
+      border-left-color: var(--neon-accent);
+      box-shadow: 0 0 22px rgba(var(--neon-primary-rgb), 0.25);
+    }
+
+    .separator-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-primary), var(--neon-secondary), transparent);
+      margin: 2rem 0 1.8rem;
+      opacity: 0.7;
+      box-shadow: var(--separator-glow);
+    }
+
+    .highlight {
+      color: var(--neon-accent);
+      font-weight: 700;
+      text-shadow: 0 0 6px var(--neon-accent);
+    }
+
+    .bible-quote {
+      font-size: 1.35rem;
+      font-weight: 600;
+      background: rgba(255,170,0,0.08);
+      padding: 1.2rem 2rem;
+      border-radius: 1.5rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px dashed var(--neon-accent);
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.8rem;
+      }
+      .paragraph-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Barra superior con modo y colores -->
+    <div class="top-bar">
+      <button id="modeToggle" class="mode-toggle">🌙 MODO OSCURO</button>
+      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+        <span style="color: var(--neon-secondary); font-weight: 700; letter-spacing:1px;">🎨 NEON:</span>
+        <div class="color-presets" id="colorPresets"></div>
+        <input type="color" id="customColorPicker" value="#ff44ff" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid white; cursor: pointer; background: transparent;">
+      </div>
+    </div>
+
+    <h1 style="font-size: 2.4rem; margin-bottom: 0.4rem;">🚔 POLICÍAS DE JESUCRISTO REY 👑</h1>
+    <p style="color: var(--neon-secondary); font-weight: 600; font-size: 1.3rem; margin-bottom: 0.8rem;">✍🏿👨🏿‍✈️ Pastor Romel Tenorio M. 🫶🏿 Líder Internacional</p>
+    
+    <!-- Barra de búsqueda -->
+    <div class="search-section">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar en el contenido (autorregulación, apego, santificación...)">
+      <button id="searchBtn" class="neon-btn">BUSCAR</button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL: SALUD MENTAL E INMORALIDAD SEXUAL -->
+    <div class="content-block" id="mainContent">
+      <h2 style="font-size: 2rem; margin-bottom: 1.2rem;">SALUD MENTAL E INMORALIDAD SEXUAL</h2>
+      
+      <div class="bible-quote">
+        «La voluntad de Dios es vuestra santificación: que os apartéis de inmoralidad sexual (porneia) y que cada uno sepa dominar su propio cuerpo en santificación y honor.» — <span class="highlight">1 Tesalonicenses 4:3-4</span>
+      </div>
+
+      <!-- Párrafo introductorio -->
+      <div class="paragraph-card">
+        <p>
+          Desde una perspectiva de la <span class="highlight">psicología integrativa</span>, este pasaje bíblico va mucho más allá de un simple imperativo moral o religioso. 
+          Funciona como una guía profunda para la autorregulación emocional, la integración de la identidad y la construcción de vínculos interpersonales saludables. 
+          La neurociencia moderna confirma que el autocontrol y la coherencia interna son pilares fundamentales para una salud mental estable. 
+          Este llamado a la santificación no pretende reprimir la sexualidad humana, sino encauzarla hacia una expresión que preserve la dignidad y el equilibrio psicológico. 
+          Al cruzar la sabiduría bíblica con los hallazgos clínicos contemporáneos, emergen principios aplicables a la vida diaria de cualquier persona que busque bienestar integral.
+        </p>
+      </div>
+
+      <div class="separator-line"></div>
+
+      <!-- Párrafo 1: Autorregulación -->
+      <div class="paragraph-card">
+        <h3 style="color: var(--neon-secondary); margin-bottom: 1rem;">1. Autorregulación y Fortaleza del Ego vs. Impulsividad</h3>
+        <p>
+          Pablo enfatiza con claridad que <strong>«cada uno sepa dominar su propio cuerpo»</strong>, señalando el dominio propio como el núcleo de la autorregulación emocional y conductual. 
+          La incapacidad para contener la impulsividad sexual suele estar asociada con baja tolerancia a la frustración, vacíos emocionales no resueltos o dificultades en las funciones ejecutivas del cerebro. 
+          Desde la psicología clínica, retrasar la gratificación inmediata para alinearse con valores a largo plazo fortalece lo que se conoce como "fortaleza del ego". 
+          Quien no logra gobernar sus impulsos termina viviendo a merced de ellos, lo que genera estados severos de ansiedad, culpa reprimida y una progresiva fragmentación de la identidad personal. 
+          El entrenamiento en el autocontrol no es una negación del placer, sino una conquista de la libertad interior que permite decidir en lugar de reaccionar automáticamente ante cada estímulo.
+        </p>
+      </div>
+
+      <!-- Párrafo 2: Anestesia Emocional -->
+      <div class="paragraph-card">
+        <h3 style="color: var(--neon-secondary); margin-bottom: 1rem;">2. La Búsqueda de Anestesia Emocional y la Compulsión Sexual</h3>
+        <p>
+          El versículo pide apartarse de la <span class="highlight">porneia</span>, término que abarca el desorden sexual y la inmoralidad en un sentido amplio. 
+          En la práctica clínica, la hipersexualidad, las conductas sexuales de riesgo o la adicción a la pornografía rara vez giran en torno al deseo genuino o al amor interpersonal. 
+          Generalmente actúan como mecanismos de desensibilización emocional, conocidos como coping desadaptativo, donde la persona utiliza el sexo fugaz para anestesiar el estrés, la soledad, el trauma o la depresión mediante descargas intensas de dopamina. 
+          Esta gratificación compulsiva alivia el malestar de manera momentánea, pero refuerza peligrosamente el circuito de recompensa del cerebro, aumentando la desregulación emocional a largo plazo. 
+          El resultado es un ciclo adictivo donde se necesita cada vez más estímulo para obtener el mismo alivio, deteriorando progresivamente la capacidad de experimentar satisfacción en relaciones estables y saludables.
+        </p>
+      </div>
+
+      <!-- Párrafo 3: Integración e Identidad -->
+      <div class="paragraph-card">
+        <h3 style="color: var(--neon-secondary); margin-bottom: 1rem;">3. Integración de la Sexualidad y la Identidad (Santificación)</h3>
+        <p>
+          El texto define la <span class="highlight">«santificación»</span> —término teológico que apunta a la maduración e integridad personal— como el fin directo de este autodominio consciente. 
+          Desde la psicología de la personalidad, la integración ocurre cuando las conductas, las emociones y la sexualidad operan en profunda coherencia con los valores fundamentales del individuo. 
+          La disociación aparece cuando el cuerpo actúa por un lado y la mente o el sistema de creencias por otro, generando una dolorosa fractura interna. 
+          Tratar el propio cuerpo «con honor» no es un concepto abstracto, sino una práctica concreta que preserva la autoestima y reduce significativamente la disonancia cognitiva, esa incomodidad mental que surge al actuar en contra de lo que verdaderamente se valora o se desea para la propia vida. 
+          La santificación entendida psicológicamente implica un proceso de unificación donde la persona deja de luchar contra sí misma y comienza a vivir desde una identidad integrada y auténtica.
+        </p>
+      </div>
+
+      <!-- Párrafo 4: Apego Seguro -->
+      <div class="paragraph-card">
+        <h3 style="color: var(--neon-secondary); margin-bottom: 1rem;">4. Vínculos de Apego Seguros vs. Instrumentalización del Otro</h3>
+        <p>
+          Pocos versículos después, el pasaje añade una advertencia contundente: <strong>«que nadie perjudique ni se aproveche de su hermano en este asunto»</strong>. 
+          La inmoralidad o el desorden sexual a menudo promueven la cosificación, es decir, tratar a una persona como un objeto de consumo desechable y no como un sujeto dotado de valor intrínseco. 
+          La sexualidad desconectada del compromiso genuino o basada en la manipulación daña profundamente la capacidad de formar relaciones de apego seguro, ese vínculo esencial que proporciona estabilidad emocional a lo largo de la vida. 
+          Quien se acostumbra a instrumentalizar al otro se incapacita progresivamente para la intimidad emocional profunda, promoviendo una soledad estructural y relaciones superficiales o marcadamente tóxicas. 
+          La salud mental florece en contextos de respeto mutuo, donde el otro no es un medio para la propia gratificación, sino un compañero valioso en el camino compartido de la existencia humana.
+        </p>
+      </div>
+
+      <div class="separator-line"></div>
+
+      <!-- Resumen Clínico -->
+      <div class="paragraph-card" style="border-left-color: var(--neon-accent);">
+        <h3 style="color: var(--neon-accent); margin-bottom: 1rem;">📋 Resumen Clínico Integrativo</h3>
+        <p>
+          <span class="highlight">1 Tesalonicenses 4:3</span> aborda el bienestar psicológico proponiendo que la salud mental no se halla en la gratificación sin filtro de los impulsos, sino en la coherencia interna, el autodominio consciente y el respeto hacia la propia dignidad corporal y la del prójimo. 
+          La evidencia clínica contemporánea respalda que las personas con mayor capacidad de autorregulación presentan menores índices de ansiedad, depresión y trastornos de la personalidad. 
+          El enfoque integrativo reconoce que la espiritualidad bíblica y la psicología científica no son enemigas, sino aliadas que apuntan hacia una vida plena, significativa y emocionalmente estable. 
+          La invitación es a construir una sexualidad que no destruya, sino que edifique; que no aísle, sino que conecte; y que no genere culpa tóxica, sino una paz profunda que sobrepasa todo entendimiento.
+        </p>
+      </div>
+    </div>
+
+    <!-- 🔮 IA BÍBLICA AHORA AL FINAL -->
+    <div class="ai-chat-box-final">
+      <h3 style="margin-bottom: 1.2rem; font-size: 1.5rem; text-align: center;">🤖 IA BÍBLICA · CONSULTA DE VERSÍCULOS</h3>
+      <p style="text-align: center; margin-bottom: 1.5rem; color: var(--neon-secondary);">Escribe un tema y recibe cita bíblica + versículo completo</p>
+      <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+        <input type="text" id="verseQuestion" placeholder="Ej: amor, ansiedad, dominio propio, santidad, fe, fortaleza..." style="flex:2; background:#12122a; border:2px solid var(--neon-secondary); border-radius:2.5rem; padding:0.9rem 1.5rem; color:white; font-weight:500;">
+        <button id="askVerseBtn" class="neon-btn" style="border-color: var(--neon-secondary); color: var(--neon-secondary); font-size: 1rem;">CONSULTAR</button>
+      </div>
+      <div id="verseResponse" class="verse-result">
+        ✝️ «La voluntad de Dios es vuestra santificación: que os apartéis de inmoralidad sexual...» — 1 Tesalonicenses 4:3
+      </div>
+      <p style="font-size:0.85rem; color:var(--neon-accent); margin-top:0.5rem; text-align: center;">✧ Temas disponibles: amor, ansiedad, fortaleza, santidad, dominio propio, fe, pecado, sexualidad ✧</p>
+    </div>
+
+    <footer>
+      <p style="color: var(--neon-primary); text-shadow: 0 0 8px var(--neon-primary);">
+        ✍🏿👨🏿‍✈️ Pastor Romel Tenorio M. 🫶🏿 <br> Líder del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 🫂👑
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      let currentNeon = {
+        primary: '#ff44ff',
+        secondary: '#00ffff',
+        accent: '#ffaa00'
+      };
+
+      const colorPresets = [
+        { name: 'Rosa Neón', primary: '#ff44ff', secondary: '#00ffff', accent: '#ffaa00' },
+        { name: 'Verde Neón', primary: '#39ff14', secondary: '#ff44ff', accent: '#ffaa00' },
+        { name: 'Azul Neón', primary: '#0080ff', secondary: '#ff44ff', accent: '#ffaa00' },
+        { name: 'Naranja Neón', primary: '#ff6600', secondary: '#00ffff', accent: '#ffaa00' },
+        { name: 'Amarillo Neón', primary: '#ffdd00', secondary: '#ff44ff', accent: '#00ffff' },
+        { name: 'Cian Neón', primary: '#00ffff', secondary: '#ff44ff', accent: '#ffaa00' }
+      ];
+
+      function applyNeonColors(primaryHex, secondaryHex, accentHex) {
+        currentNeon.primary = primaryHex;
+        currentNeon.secondary = secondaryHex;
+        currentNeon.accent = accentHex;
+        
+        root.style.setProperty('--neon-primary', primaryHex);
+        root.style.setProperty('--neon-secondary', secondaryHex);
+        root.style.setProperty('--neon-accent', accentHex);
+        
+        const primaryRGB = hexToRgb(primaryHex);
+        const secondaryRGB = hexToRgb(secondaryHex);
+        root.style.setProperty('--neon-primary-rgb', primaryRGB);
+        root.style.setProperty('--neon-secondary-rgb', secondaryRGB);
+        
+        document.getElementById('customColorPicker').value = primaryHex;
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0,2), 16);
+        const g = parseInt(clean.substring(2,4), 16);
+        const b = parseInt(clean.substring(4,6), 16);
+        return `${r}, ${g}, ${b}`;
+      }
+
+      const body = document.body;
+      const modeToggle = document.getElementById('modeToggle');
+      
+      function setMode(isLight) {
+        if (isLight) {
+          body.classList.add('light-mode');
+          modeToggle.innerHTML = '☀️ MODO CLARO';
+        } else {
+          body.classList.remove('light-mode');
+          modeToggle.innerHTML = '🌙 MODO OSCURO';
+        }
+      }
+
+      modeToggle.addEventListener('click', () => {
+        const isLight = body.classList.contains('light-mode');
+        setMode(!isLight);
+      });
+
+      const presetsContainer = document.getElementById('colorPresets');
+      function renderColorDots() {
+        presetsContainer.innerHTML = '';
+        colorPresets.forEach(preset => {
+          const dot = document.createElement('div');
+          dot.className = 'color-dot';
+          dot.style.setProperty('--dot-color', preset.primary);
+          dot.style.backgroundColor = preset.primary;
+          dot.title = preset.name;
+          dot.addEventListener('click', () => {
+            applyNeonColors(preset.primary, preset.secondary, preset.accent);
+          });
+          presetsContainer.appendChild(dot);
+        });
+      }
+      renderColorDots();
+
+      const customPicker = document.getElementById('customColorPicker');
+      customPicker.addEventListener('input', (e) => {
+        applyNeonColors(e.target.value, currentNeon.secondary, currentNeon.accent);
+      });
+
+      // Búsqueda en contenido
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+      const mainContent = document.getElementById('mainContent');
+
+      function performSearch() {
+        const term = searchInput.value.trim().toLowerCase();
+        removeHighlights();
+        if (!term) return;
+        highlightTextInElement(mainContent, term);
+      }
+
+      function removeHighlights() {
+        const marks = mainContent.querySelectorAll('mark.search-highlight');
+        marks.forEach(mark => {
+          const parent = mark.parentNode;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+      }
+
+      function highlightTextInElement(element, term) {
+        if (!element) return;
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+        const textNodes = [];
+        while(walker.nextNode()) textNodes.push(walker.currentNode);
+        textNodes.forEach(node => {
+          const text = node.textContent;
+          const lowerText = text.toLowerCase();
+          if (lowerText.includes(term)) {
+            const span = document.createElement('span');
+            const regex = new RegExp(`(${escapeRegex(term)})`, 'gi');
+            span.innerHTML = text.replace(regex, `<mark class="search-highlight" style="background: var(--neon-accent); color: #000; padding:0 3px; border-radius:4px; font-weight:bold;">$1</mark>`);
+            node.parentNode.replaceChild(span, node);
+          }
+        });
+      }
+
+      function escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      searchBtn.addEventListener('click', performSearch);
+      searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch();
+      });
+
+      // IA de versículos bíblicos (al final)
+      const verseQuestion = document.getElementById('verseQuestion');
+      const askVerseBtn = document.getElementById('askVerseBtn');
+      const verseResponse = document.getElementById('verseResponse');
+
+      const bibleVerses = [
+        { topic: ['amor','caridad','ágape','amar'], verse: "1 Corintios 13:4-5: «El amor es paciente, es bondadoso. El amor no es envidioso ni jactancioso ni orgulloso. No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor.»" },
+        { topic: ['fortaleza','fuerza','ánimo','valentía','valor'], verse: "Isaías 41:10: «No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te fortalezco; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.»" },
+        { topic: ['ansiedad','preocupación','paz','inquietud','calma'], verse: "Filipenses 4:6-7: «Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.»" },
+        { topic: ['santidad','santificación','pureza','inmoralidad','santo'], verse: "1 Tesalonicenses 4:3-4: «La voluntad de Dios es vuestra santificación; que os apartéis de inmoralidad sexual; que cada uno de vosotros sepa tener su propio cuerpo en santidad y honor.»" },
+        { topic: ['dominio propio','autocontrol','templanza','disciplina','control'], verse: "Gálatas 5:22-23: «Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre, templanza; contra tales cosas no hay ley.»" },
+        { topic: ['pecado','arrepentimiento','perdón','confesión','pecador'], verse: "1 Juan 1:9: «Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.»" },
+        { topic: ['fe','confianza','esperanza','creer','confiar'], verse: "Hebreos 11:1: «Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve. Porque por ella alcanzaron buen testimonio los antiguos.»" },
+        { topic: ['sexualidad','cuerpo','templo','inmoralidad sexual','fornicación'], verse: "1 Corintios 6:18-20: «Huid de la inmoralidad sexual. Cualquier otro pecado que el hombre cometa, está fuera del cuerpo; mas el que fornica, contra su propio cuerpo peca. ¿O ignoráis que vuestro cuerpo es templo del Espíritu Santo?»" },
+        { topic: ['sabiduría','inteligencia','entendimiento','prudencia'], verse: "Proverbios 4:7: «Sabiduría ante todo; adquiere sabiduría; y sobre todas tus posesiones adquiere inteligencia. Engrandécela, y ella te engrandecerá.»" },
+        { topic: ['gozo','alegría','felicidad','regocijo'], verse: "Salmos 16:11: «Me mostrarás la senda de la vida; en tu presencia hay plenitud de gozo; delicias a tu diestra para siempre.»" }
+      ];
+
+      function findVerse(query) {
+        const q = query.toLowerCase().trim();
+        if (!q) return "✨ Por favor escribe un tema para buscar un versículo (ej: amor, ansiedad, fortaleza, santidad, fe).";
+        
+        for (let entry of bibleVerses) {
+          if (entry.topic.some(t => q.includes(t))) {
+            return `✨ ${entry.verse}`;
+          }
+        }
+        
+        return "✨ Salmos 119:105: «Lámpara es a mis pies tu palabra, y lumbrera a mi camino.» (Temas sugeridos: amor, ansiedad, dominio propio, santidad, fe, fortaleza, sabiduría, gozo)";
+      }
+
+      askVerseBtn.addEventListener('click', () => {
+        verseResponse.innerHTML = findVerse(verseQuestion.value);
+      });
+
+      verseQuestion.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          verseResponse.innerHTML = findVerse(verseQuestion.value);
+        }
+      });
+
+      // Inicialización
+      applyNeonColors('#ff44ff', '#00ffff', '#ffaa00');
+      setMode(false);
+      console.log('✨ Ministerio Policías de Jesucristo Rey - IA Bíblica al final');
+    })();
+  </script>
+</body>
+</html>
